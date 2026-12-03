@@ -20,7 +20,10 @@ public class AutosController : ControllerBase
         int anioactual = DateTime.Now.Year;
         return anio >= anioactual - 5;
     }
-
+    private bool EsPrecioValido(decimal precio)
+    {
+        return precio > 0 && precio <= 9999.99m;
+    }
     private AutoDto ToDto(Auto auto) => new AutoDto
     {
         Id = auto.Id,
@@ -63,6 +66,8 @@ public class AutosController : ControllerBase
     {
         if (!EsAnioValido(autoDto.Anio))
             return BadRequest("El auto no debe tener más de 5 años de antigüedad.");
+        if (!EsPrecioValido(autoDto.Precio))
+            return BadRequest("El precio debe estar entre 0.01 y 9999.99.");
 
         var auto = ToEntity(autoDto);
         _context.Autos.Add(auto);
@@ -81,6 +86,9 @@ public class AutosController : ControllerBase
 
         if (!EsAnioValido(autoDto.Anio))
             return BadRequest("El auto no debe tener más de 5 años de antigüedad.");
+
+        if (!EsPrecioValido(autoDto.Precio))
+            return BadRequest("El precio debe estar entre 0.01 y 9999.99.");
 
         var auto = await _context.Autos.FindAsync(id);
         if (auto == null)

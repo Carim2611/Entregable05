@@ -13,8 +13,8 @@ public static class SeedData
 
         var usuarios = new List<Usuario>
         {
-            new Usuario { Nombre = "alice", Correo = "alice@example.com" },
-            new Usuario { Nombre = "bob", Correo = "bob@example.com" }
+            new Usuario { Nombre = "alice", Correo = "alice@example.com", Contrasena = "123456" },
+            new Usuario { Nombre = "bob", Correo = "bob@example.com", Contrasena = "654321" }
         };
 
         context.Usuarios.AddRange(usuarios);

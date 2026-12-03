@@ -17,5 +17,11 @@ public class AppDbContext : DbContext
                 .Property(c => c.Precio)
                 .HasPrecision(6, 2);
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Usuario>()
+            .HasIndex(u => u.Correo)
+            .IsUnique();
+
+        base.OnModelCreating(modelBuilder);
     }
 }

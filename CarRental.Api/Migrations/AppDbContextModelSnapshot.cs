@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261130171817_AlquilerPrecio";
+    public override string LastMigrationId => "20261203203201_AgregarContrasena";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -108,6 +108,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
+                b.Property<string>("Contrasena")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)")
+                    .HasColumnName("Contrasena");
+
                 b.Property<string>("Correo")
                     .IsRequired()
                     .HasMaxLength(40)
@@ -121,6 +127,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnName("Nombre");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Correo")
+                    .IsUnique();
 
                 b.ToTable("Usuario");
             });

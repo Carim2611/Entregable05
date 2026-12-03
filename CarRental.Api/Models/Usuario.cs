@@ -20,5 +20,10 @@ public class Usuario
     [MaxLength(40)]
     public string Correo { get; set; }
 
+    [Required]
+    [Column("Contrasena")]
+    [MaxLength(20)]
+    public string Contrasena { get; set; }
+
     public ICollection<Alquiler> Alquileres {get; set;}
 }
